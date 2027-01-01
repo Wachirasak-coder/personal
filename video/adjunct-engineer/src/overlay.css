@@ -1,0 +1,18 @@
+html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#050914;font-family:"Noto Sans Thai",sans-serif;font-weight:700}
+#stage,#stage canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 48%,rgba(0,0,0,0) 45%,rgba(2,4,12,.72) 100%)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ff4326 0%,#d81a0a 40%,#8a0b05 100%);opacity:0}
+#chip{position:absolute;left:50%;top:176px;transform:translateX(-50%);font-size:36px;line-height:58px;padding:2px 28px;color:#ffd9a0;border:2px solid #c8763a;border-radius:40px;background:rgba(8,14,36,.72);white-space:nowrap}
+#cover{position:absolute;left:0;top:440px;width:1080px;height:550px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#cover div{white-space:nowrap;text-shadow:0 8px 34px rgba(0,0,0,.85)}
+#cover .l1{font-size:170px;line-height:228px;color:#fff}
+#cover .l2{font-size:196px;line-height:248px;color:#ffb52e}
+#cover .l3{font-size:58px;line-height:92px;color:#fff;background:rgba(19,28,56,.94);border-left:10px solid #c8763a;border-right:10px solid #c8763a;padding:0 30px;margin-top:10px;text-shadow:none!important}
+.label{position:absolute;white-space:nowrap;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9),0 0 4px rgba(0,0,0,.9);line-height:1.5}
+.label.box{background:rgba(8,14,36,.84);border:3px solid #c8763a;border-radius:22px;padding:2px 30px;text-shadow:none}
+.label.alert{background:#ffb52e;color:#131c38;border-radius:22px;padding:4px 36px;text-shadow:none}
+.label b{color:#ffc53d;font-weight:700}
+#sub{position:absolute;left:80px;top:1262px;width:820px;height:170px;display:flex;justify-content:center;align-items:center}
+#sub span{font-size:112px;line-height:170px;white-space:nowrap;color:#fff;-webkit-text-stroke:16px #0a1236;paint-order:stroke fill;text-shadow:0 6px 16px rgba(0,0,0,.55)}
+#sub span.quote{color:#ffe2a6}
+#sub span em{font-style:normal;color:#ffd21f}

@@ -16,12 +16,15 @@ export function makeOverlay(timing) {
   const subSpan = $('sub').firstElementChild;
   const labels = new Map();
   let used = new Set();
+  // every subtitle stays up for at least 0.45 s; very short cues push the next one back a little
+  const shown = [];
+  cues.forEach((c, i) => shown.push(i ? Math.max(c.start, shown[i - 1] + 0.45) : c.start));
 
   function subtitle(t) {
     let i = -1;
-    for (let k = 0; k < cues.length; k++) if (cues[k].start <= t + 1e-6) i = k; else break;
-    const next = cues[i + 1]?.start ?? timing.duration + 1;
-    const show = i >= 0 && t < Math.min(next, cues[i].end + 0.6);
+    for (let k = 0; k < cues.length; k++) if (shown[k] <= t + 1e-6) i = k; else break;
+    const next = shown[i + 1] ?? timing.duration + 1;
+    const show = i >= 0 && t < Math.min(next, Math.max(cues[i].end + 0.6, shown[i] + 0.45));
     const key = show ? String(i) : '';
     if (subSpan.dataset.i === key) return;
     subSpan.dataset.i = key;
